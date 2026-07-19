@@ -1,0 +1,6 @@
+{
+  "name": "Köln RP",
+  "description": "Professionelle Landingpage für den FiveM GTA 5 Roleplay-Server Köln RP",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Köln RP | FiveM GTA 5 Roleplay-Server</title>
+    <!-- Google Fonts importieren -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+      /* --- KÖLN RP LANDINGPAGE STYLES (BLACK & RED) --- */
+      :root {
+        --bg-dark: #060608;
+        --bg-card: #0d0e12;
+        --bg-card-hover: #14161c;
+        --accent-red: #e50914;
+        --accent-red-hover: #ff1f2d;
+        --accent-red-glow: rgba(229, 9, 20, 0.4);
+        --discord-purple: #5865f2;
+        --discord-purple-hover: #7289da;
+        --text-main: #f5f5f7;
+        --text-muted: #a1a1aa;
+        --border-color: rgba(229, 9, 20, 0.15);
+        --border-color-hover: rgba(229, 9, 20, 0.4);
+        --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        --font-display: 'Space Grotesk', system-ui, sans-serif;
+      }
+
+      /* Basis-Zuweisungen */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: var(--bg-dark);
+        color: var(--text-main);
+        font-family: var(--font-sans);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg-dark);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #1c1c24;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--accent-red);
+      }
+
+      /* Background Glows */
+      .glow-bg-1 {
+        position: absolute;
+        top: -150px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100vw;
+        max-width: 1400px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(229, 9, 20, 0.1) 0%, rgba(6, 6, 8, 0) 70%);
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      .glow-bg-2 {
+        position: absolute;
+        top: 45%;
+        right: -10%;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(229, 9, 20, 0.06) 0%, rgba(6, 6, 8, 0) 70%);
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      /* Container & Sektionen */
+      section {
+        position: relative;
+        z-index: 2;
+        padding: 6.5rem 1.5rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        scroll-margin-top: 80px;
+      }
+
+      /* Header & Navigation */
+      .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 85px;
+        background-color: rgba(6, 6, 8, 0.85);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(229, 9, 20, 0.08);
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        transition: all 0.3s ease;
+      }
+
+      .header.scrolled {
+        height: 75px;
+        background-color: rgba(6, 6, 8, 0.95);
+        border-bottom: 1px solid rgba(229, 9, 20, 0.15);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-family: var(--font-display);
+        font-size: 1.75rem;
+        font-weight: 800;
+        color: var(--text-main);
+        text-decoration: none;
+        letter-spacing: 1.5px;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: transform 0.3s ease;
+      }
+
+      .logo:hover {
+        transform: scale(1.02);
+      }
+
+      .logo-accent {
+        color: var(--accent-red);
+        text-shadow: 0 0 15px var(--accent-red-glow);
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+        align-items: center;
+        gap: 2.25rem;
+      }
+
+      .nav-link {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        position: relative;
+        padding: 0.5rem 0;
+      }
+
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: var(--accent-red);
+        box-shadow: 0 0 8px var(--accent-red-glow);
+        transition: width 0.3s ease;
+      }
+
+      .nav-link:hover {
+        color: var(--text-main);
+      }
+
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      .nav-btn {
+        display: inline-block;
+        background-color: var(--accent-red);
+        color: var(--text-main);
+        text-decoration: none;
+        padding: 0.65rem 1.35rem;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: 0 4px 15px rgba(229, 9, 20, 0.2);
+      }
+
+      .nav-btn:hover {
+        background-color: var(--accent-red-hover);
+        box-shadow: 0 6px 20px rgba(229, 9, 20, 0.4);
+        transform: translateY(-2px);
+      }
+
+      /* Pure CSS Mobiles Menü (Checkbox Hack) */
+      .nav-toggle {
+        display: none;
+      }
+
+      .nav-toggle-label {
+        display: none;
+        cursor: pointer;
+        width: 30px;
+        height: 20px;
+        position: relative;
+        z-index: 1001;
+      }
+
+      .nav-toggle-label span {
+        display: block;
+        width: 100%;
+        height: 2px;
+        background-color: var(--text-main);
+        position: absolute;
+        transition: all 0.3s ease;
+      }
+
+      .nav-toggle-label span:nth-child(1) { top: 0; }
+      .nav-toggle-label span:nth-child(2) { top: 9px; }
+      .nav-toggle-label span:nth-child(3) { bottom: 0; }
+
+      /* Hero Section */
+      .hero {
+        min-height: 95vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding-top: 10rem;
+        padding-bottom: 6rem;
+      }
+
+      .hero-badge {
+        background: rgba(229, 9, 20, 0.08);
+        border: 1px solid rgba(229, 9, 20, 0.25);
+        color: var(--accent-red-hover);
+        padding: 0.4rem 1rem;
+        border-radius: 100px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 1.75rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        box-shadow: 0 0 15px rgba(229, 9, 20, 0.05);
+      }
+
+      .hero-badge::before {
+        content: '';
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background-color: #22c55e;
+        border-radius: 50%;
+        box-shadow: 0 0 10px #22c55e;
+      }
+
+      .hero h1 {
+        font-family: var(--font-display);
+        font-size: clamp(2.5rem, 6vw, 4.5rem);
+        font-weight: 800;
+        line-height: 1.15;
+        margin-bottom: 1.5rem;
+        letter-spacing: -1px;
+      }
+
+      .hero-title-highlight {
+        display: block;
+        background: linear-gradient(135deg, #ffffff 30%, var(--accent-red-hover) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero p {
+        font-size: clamp(1.05rem, 2vw, 1.25rem);
+        color: var(--text-muted);
+        max-width: 750px;
+        margin: 0 auto 2.5rem auto;
+        font-weight: 400;
+      }
+
+      .server-banner-container {
+        margin-bottom: 2.5rem;
+        width: 100%;
+        max-width: 650px;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(229, 9, 20, 0.1);
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        display: inline-block;
+      }
+
+      .server-banner-container:hover {
+        border-color: var(--border-color-hover);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(229, 9, 20, 0.25);
+        transform: translateY(-3px);
+      }
+
+      .server-banner-img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 1.25rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.9rem 2rem;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 1rem;
+        text-decoration: none;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        cursor: pointer;
+      }
+
+      .btn-primary {
+        background-color: var(--accent-red);
+        color: var(--text-main);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 8px 25px rgba(229, 9, 20, 0.3);
+      }
+
+      .btn-primary:hover {
+        background-color: var(--accent-red-hover);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(229, 9, 20, 0.45);
+      }
+
+      .btn-secondary {
+        background-color: rgba(255, 255, 255, 0.03);
+        color: var(--text-main);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .btn-secondary:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+        border-color: var(--border-color-hover);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(229, 9, 20, 0.1);
+      }
+
+      /* Section Titles */
+      .section-header {
+        text-align: center;
+        margin-bottom: 4rem;
+      }
+
+      .section-header h2 {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 4vw, 2.75rem);
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+        letter-spacing: -0.5px;
+      }
+
+      .section-header h2 span {
+        color: var(--accent-red);
+      }
+
+      .section-header p {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      /* Features Section */
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .feature-card {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        padding: 2.5rem 2rem;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .feature-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at top left, rgba(229, 9, 20, 0.05) 0%, transparent 50%);
+        pointer-events: none;
+      }
+
+      .feature-card:hover {
+        background-color: var(--bg-card-hover);
+        border-color: var(--border-color-hover);
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), 0 0 20px rgba(229, 9, 20, 0.08);
+      }
+
+      .feature-icon-wrapper {
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 64px;
+        height: 64px;
+        background: rgba(229, 9, 20, 0.06);
+        border: 1px solid rgba(229, 9, 20, 0.15);
+        border-radius: 12px;
+      }
+
+      .feature-card h3 {
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+        color: var(--text-main);
+      }
+
+      .feature-card p {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+
+      /* Rules Section */
+      .rules-content {
+        max-width: 900px;
+        margin: 0 auto;
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 20px;
+        padding: 3rem 2.5rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        position: relative;
+      }
+
+      .rules-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+
+      .rule-btn {
+        background-color: rgba(229, 9, 20, 0.04);
+        border: 1px solid var(--border-color);
+        color: var(--text-main);
+        padding: 1.5rem 1rem;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 1.05rem;
+        text-decoration: none;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .rule-btn-icon {
+        font-size: 2rem;
+        transition: transform 0.3s ease;
+      }
+
+      .rule-btn:hover {
+        background-color: rgba(229, 9, 20, 0.1);
+        border-color: var(--accent-red-hover);
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(229, 9, 20, 0.2);
+      }
+
+      .rule-btn:hover .rule-btn-icon {
+        transform: scale(1.15);
+      }
+
+      /* Apply Section */
+      .apply-card {
+        background: linear-gradient(135deg, rgba(229, 9, 20, 0.05) 0%, rgba(229, 9, 20, 0.01) 100%), var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 20px;
+        padding: 4rem 3rem;
+        text-align: center;
+        max-width: 850px;
+        margin: 0 auto;
+        box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .apply-badge {
+        background: rgba(229, 9, 20, 0.1);
+        border: 1px solid rgba(229, 9, 20, 0.25);
+        color: var(--accent-red-hover);
+        padding: 0.35rem 0.9rem;
+        border-radius: 100px;
+        font-weight: 700;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 1.5rem;
+        display: inline-block;
+      }
+
+      .apply-card h2 {
+        font-family: var(--font-display);
+        font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+        font-weight: 700;
+        margin-bottom: 1rem;
+      }
+
+      .apply-card p {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto 2.5rem auto;
+        line-height: 1.7;
+      }
+
+      .apply-btn {
+        background-color: var(--accent-red);
+        color: var(--text-main);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: 0 8px 25px rgba(229, 9, 20, 0.25);
+        padding: 1rem 2.25rem;
+        border-radius: 10px;
+        font-weight: 700;
+        text-decoration: none;
+        font-size: 1.05rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        transition: all 0.3s ease;
+      }
+
+      .apply-btn:hover {
+        background-color: var(--accent-red-hover);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(229, 9, 20, 0.45);
+      }
+
+      /* Footer */
+      .footer {
+        background-color: #030304;
+        border-top: 1px solid rgba(229, 9, 20, 0.05);
+        padding: 3rem 1.5rem;
+        margin-top: 5rem;
+        text-align: center;
+        position: relative;
+        z-index: 2;
+      }
+
+      .footer-logo {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--text-main);
+        text-decoration: none;
+        margin-bottom: 1rem;
+        display: inline-block;
+      }
+
+      .footer p {
+        color: #4b5563;
+        font-size: 0.9rem;
+        max-width: 600px;
+        margin: 0.5rem auto 0 auto;
+        line-height: 1.5;
+      }
+
+      /* Mobile Viewports */
+      @media (max-width: 768px) {
+        .header {
+          height: 75px;
+        }
+
+        .nav-toggle-label {
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+        }
+
+        .nav-links {
+          position: fixed;
+          top: 0;
+          right: -100%;
+          width: 280px;
+          height: 100vh;
+          background-color: var(--bg-card);
+          border-left: 1px solid var(--border-color);
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          gap: 2.25rem;
+          transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+          box-shadow: -10px 0 30px rgba(0, 0, 0, 0.7);
+          z-index: 1000;
+        }
+
+        /* Checkbox Hack Trigger */
+        .nav-toggle:checked ~ .nav-links {
+          right: 0;
+        }
+
+        .nav-toggle:checked ~ .nav-toggle-label span:nth-child(1) {
+          transform: translateY(9px) rotate(45deg);
+          background-color: var(--accent-red);
+        }
+        .nav-toggle:checked ~ .nav-toggle-label span:nth-child(2) {
+          opacity: 0;
+        }
+        .nav-toggle:checked ~ .nav-toggle-label span:nth-child(3) {
+          transform: translateY(-9px) rotate(-45deg);
+          background-color: var(--accent-red);
+        }
+
+        .nav-btn {
+          width: 80%;
+          text-align: center;
+        }
+
+        section {
+          padding: 4.5rem 1.25rem;
+        }
+
+        .hero {
+          padding-top: 8rem;
+          padding-bottom: 4rem;
+        }
+
+        .apply-card {
+          padding: 2.5rem 1.5rem;
+        }
+
+        .rules-content {
+          padding: 2rem 1.25rem;
+        }
+
+        .rules-grid {
+          grid-template-columns: 1fr;
+          gap: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- React App Container für das AI Studio Development-Rendering -->
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+
+    <!-- Fallback Inhalt für die direkte Ausführung als reine statische HTML5-Datei -->
+    <noscript>
+      <div class="app-container">
+        <!-- Background Radiants -->
+        <div class="glow-bg-1"></div>
+        <div class="glow-bg-2"></div>
+
+        <!-- Header / Navigation -->
+        <header class="header">
+          <div class="nav-container">
+            <a href="#home" class="logo">
+              <span class="logo-accent">KÖLN</span> RP
+            </a>
+
+            <!-- Pure CSS Navbar Toggle -->
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-toggle-label">
+              <span></span>
+              <span></span>
+              <span></span>
+            </label>
+
+            <ul class="nav-links">
+              <li><a href="#home" class="nav-link">Startseite</a></li>
+              <li><a href="#features" class="nav-link">Features</a></li>
+              <li><a href="#regelwerke" class="nav-link">Regelwerke</a></li>
+              <li><a href="#bewerbung" class="nav-link">Bewerbung</a></li>
+              <li><a href="https://discord.gg/e7xupxE8dB" target="_blank" rel="noopener noreferrer" class="nav-btn">Discord</a></li>
+            </ul>
+          </div>
+        </header>
+
+        <!-- Hero-Bereich -->
+        <section id="home" class="hero">
+          <div class="hero-badge">LIVE: Einreise geöffnet</div>
+          <h1>
+            Willkommen in
+            <span class="hero-title-highlight">Köln RP</span>
+          </h1>
+          <p>
+            Erlebe das realistischste und professionellste FiveM-Roleplay-Projekt
+            im Herzen des Rheinlands. Einzigartige Systeme, faires Regelwerk,
+            starkes Team.
+          </p>
+          <div class="hero-buttons">
+            <a href="https://discord.gg/e7xupxE8dB" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Jetzt Discord beitreten
+            </a>
+            <a href="#regelwerke" class="btn btn-secondary">Zu den Regeln</a>
+          </div>
+        </section>
+
+        <!-- Features-Bereich -->
+        <section id="features">
+          <div class="section-header">
+            <h2>Unsere <span>Highlights</span></h2>
+            <p>Entdecke die Features, die Köln RP zu einem einzigartigen Erlebnis machen.</p>
+          </div>
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon-wrapper">⚖️</div>
+              <h3>Faires Regelwerk</h3>
+              <p>Unsere Gesetze wurden optimiert, um maximale Fairness zu garantieren.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon-wrapper">🏢</div>
+              <h3>Fraktions-Vielfalt</h3>
+              <p>LSPD, LSMD, Justiz oder kriminelle Gangs – für jeden Charakter das Richtige.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon-wrapper">🛂</div>
+              <h3>Professionelle Einreise</h3>
+              <p>Unser geschultes Einreiseamt filtert Trolle im Vorfeld heraus.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Regelwerk-Sektion -->
+        <section id="regelwerke">
+          <div class="section-header">
+            <h2>Offizielle <span>Regelwerke</span></h2>
+            <p>Klicke auf das jeweilige Dokument, um das offizielle Regelwerk einzusehen. Alle Regeln sind rechtsverbindlich.</p>
+          </div>
+          <div class="rules-content">
+            <div class="rules-grid">
+              <a href="https://docs.google.com/document/d/1-9s-mu3aCedSziR5Xs40gTvgHUwlE9o9uDe1N0wk0so/edit?usp=drive_web" target="_blank" rel="noopener noreferrer" class="rule-btn">
+                <span class="rule-btn-icon">💬</span>
+                <span>Discord Regeln</span>
+              </a>
+              <a href="https://docs.google.com/document/d/1-9s-mu3aCedSziR5Xs40gTvgHUwlE9o9uDe1N0wk0so/edit?usp=drive_web" target="_blank" rel="noopener noreferrer" class="rule-btn">
+                <span class="rule-btn-icon">🎮</span>
+                <span>In-Game Regeln</span>
+              </a>
+              <a href="https://docs.google.com/document/d/1CMNq5oqJ6I4IvGsMm3_XLd2EMB25yeJjWKZTG9vdRM4/edit?usp=drive_web" target="_blank" rel="noopener noreferrer" class="rule-btn">
+                <span class="rule-btn-icon">🔥</span>
+                <span>Fraktions-Regeln</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bewerbungs-Sektion -->
+        <section id="bewerbung">
+          <div class="apply-card">
+            <div class="apply-badge">Bewerbungsphase geöffnet</div>
+            <h2>Werte Teil des Teams</h2>
+            <p>
+              Du möchtest Köln RP als Supporter oder Moderator unterstützen? Unser
+              Bewerbungsverfahren läuft vollautomatisiert über unseren Discord-Bot ab.
+            </p>
+            <a href="https://discord.gg/e7xupxE8dB" target="_blank" rel="noopener noreferrer" class="apply-btn">
+              <span>Jetzt über Discord bewerben</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+          <a href="#home" class="footer-logo">
+            <span class="logo-accent">KÖLN</span> RP
+          </a>
+          <p>© 2026 Köln RP – Alle Rechte vorbehalten.</p>
+          <p style="font-size: 0.8rem; opacity: 0.5;">Dieses Projekt steht in keiner Verbindung mit Rockstar Games.</p>
+        </footer>
+      </div>
+    </noscript>
+  </body>
+</html>
